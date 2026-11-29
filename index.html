@@ -260,39 +260,22 @@
         }
 
         .dist-keypad-container {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            background: #151517;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1px;
+            background: var(--ios-border);
             padding: 0;
         }
 
-        .dist-row-top {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 0;
-            border-bottom: 1px solid var(--ios-border);
-        }
-
-        .dist-row-bottom {
-            display: grid;
-            grid-template-columns: repeat(9, 1fr);
-            gap: 0;
-        }
-
-        /* 距離計算用キーボタン（隙間ゼロ・立体感） */
-        .dist-row-top .dist-btn,
-        .dist-row-bottom .dist-btn {
-            height: 52px;
+        /* 距離計算用キーボタン（標準4×4・隙間ゼロ・立体感） */
+        .dist-keypad-container .dist-btn {
+            height: 48px;
             padding: 0;
             border-radius: 0;
-            border-right: 1px solid var(--ios-border);
-            border-bottom: none;
-            border-top: none;
-            border-left: none;
+            border: none;
             background: #242426;
             color: #ffffff;
-            font-size: 1.25rem;
+            font-size: 1.35rem;
             font-weight: 600;
             display: flex;
             align-items: center;
@@ -305,38 +288,30 @@
             transition: background 0.08s ease;
         }
 
-        .dist-row-top .dist-btn:last-child,
-        .dist-row-bottom .dist-btn:last-child {
-            border-right: none;
-        }
-
-        .dist-row-top .dist-btn:active,
-        .dist-row-bottom .dist-btn:active {
+        .dist-keypad-container .dist-btn:active {
             background: #18181a;
             box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
         }
 
-        /* 1行目のグレー制御キー（AC, C） */
-        .dist-btn.key-control-gray {
+        /* グレー制御キー（AC, C） */
+        .dist-keypad-container .dist-btn.key-control-gray {
             background: #353538;
             color: #e5e5ea;
+            font-size: 1.2rem;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.4);
         }
-        .dist-btn.key-control-gray:active {
+        .dist-keypad-container .dist-btn.key-control-gray:active {
             background: #28282b;
             box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
         }
 
-        /* ⏎キー: 背景・立体感は0キーと同じ、マークのみオレンジ */
-        .dist-btn.key-enter-btn {
+        /* ⏎キー: 縦2行結合、背景・立体感は数字キーと同じ、マークのみオレンジ */
+        .dist-keypad-container .dist-btn.key-enter-btn {
+            grid-row: span 2;
+            height: auto;
             color: var(--ios-orange);
-            font-size: 1.45rem;
+            font-size: 1.5rem;
             font-weight: 700;
-        }
-
-        /* 2行目の9分割キーの文字サイズ調整 */
-        .dist-row-bottom .dist-btn {
-            font-size: 1.25rem;
         }
 
         .history-area { padding: 12px; background: #000; }
@@ -525,29 +500,26 @@
                         </div>
                     </div>
 
-                    <!-- 距離計算用テンキー（隙間ゼロ・一体型） -->
+                    <!-- 距離計算用テンキー（標準4×4・隙間ゼロ・一体型） -->
                     <div class="dist-keypad-container">
-                        <!-- 上段: AC / . / 00 / 0 / ⏎ / C -->
-                        <div class="dist-row-top">
-                            <button type="button" class="dist-btn key-control-gray" onclick="pressKey('clear')">AC</button>
-                            <button type="button" class="dist-btn font-bold" onclick="pressKey('.')">.</button>
-                            <button type="button" class="dist-btn" onclick="pressKey('00')">00</button>
-                            <button type="button" class="dist-btn" onclick="pressKey('0')">0</button>
-                            <button type="button" class="dist-btn key-enter-btn" id="dist-enter-btn-label" onclick="pressKey('enter')">⏎</button>
-                            <button type="button" class="dist-btn key-control-gray" id="delete-btn-label" onclick="pressKey('backspace')">C</button>
-                        </div>
-                        <!-- 下段: 1 〜 9 -->
-                        <div class="dist-row-bottom">
-                            <button type="button" class="dist-btn" onclick="pressKey('1')">1</button>
-                            <button type="button" class="dist-btn" onclick="pressKey('2')">2</button>
-                            <button type="button" class="dist-btn" onclick="pressKey('3')">3</button>
-                            <button type="button" class="dist-btn" onclick="pressKey('4')">4</button>
-                            <button type="button" class="dist-btn" onclick="pressKey('5')">5</button>
-                            <button type="button" class="dist-btn" onclick="pressKey('6')">6</button>
-                            <button type="button" class="dist-btn" onclick="pressKey('7')">7</button>
-                            <button type="button" class="dist-btn" onclick="pressKey('8')">8</button>
-                            <button type="button" class="dist-btn" onclick="pressKey('9')">9</button>
-                        </div>
+                        <button type="button" class="dist-btn" onclick="pressKey('7')">7</button>
+                        <button type="button" class="dist-btn" onclick="pressKey('8')">8</button>
+                        <button type="button" class="dist-btn" onclick="pressKey('9')">9</button>
+                        <button type="button" class="dist-btn key-control-gray" id="delete-btn-label" onclick="pressKey('backspace')">C</button>
+
+                        <button type="button" class="dist-btn" onclick="pressKey('4')">4</button>
+                        <button type="button" class="dist-btn" onclick="pressKey('5')">5</button>
+                        <button type="button" class="dist-btn" onclick="pressKey('6')">6</button>
+                        <button type="button" class="dist-btn key-control-gray" onclick="pressKey('clear')">AC</button>
+
+                        <button type="button" class="dist-btn" onclick="pressKey('1')">1</button>
+                        <button type="button" class="dist-btn" onclick="pressKey('2')">2</button>
+                        <button type="button" class="dist-btn" onclick="pressKey('3')">3</button>
+                        <button type="button" class="dist-btn key-enter-btn" id="dist-enter-btn-label" onclick="pressKey('enter')">⏎</button>
+
+                        <button type="button" class="dist-btn" onclick="pressKey('0')">0</button>
+                        <button type="button" class="dist-btn" onclick="pressKey('00')">00</button>
+                        <button type="button" class="dist-btn font-bold" onclick="pressKey('.')">.</button>
                     </div>
                 </div>
             </div>
